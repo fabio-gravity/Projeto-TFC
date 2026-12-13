@@ -1,0 +1,10 @@
+digraph UC { rankdir=LR; ranksep=1.0; nodesep=0.12; fontname="Helvetica"; node [fontname="Helvetica", fontsize=10]; edge [arrowhead=none];
+user [label="Utilizador", shape=box, style=rounded];
+ch [label="Canal de\ntransporte", shape=box, style="rounded,dashed"];
+subgraph cluster_s { label="Aplicação"; style=rounded; fontsize=11;
+ node [shape=ellipse];
+ a [label="UC-01 Criar identidade"]; b [label="UC-02 Ver impressão digital"]; c [label="UC-03 Adicionar contacto por QR"];
+ d [label="UC-04 Verificar contacto"]; e [label="UC-05 Enviar mensagem cifrada"]; f [label="UC-06 Receber mensagem"];
+ g [label="UC-07 Tratar mudança de chave"]; h [label="UC-08 Apagar conversa / dados"]; i [label="UC-09 Exportar identidade"]; }
+user -> {a b c d e f g h i}; e -> ch; f -> ch; c -> ch;
+}

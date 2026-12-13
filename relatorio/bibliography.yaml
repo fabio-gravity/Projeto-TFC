@@ -1,0 +1,141 @@
+Shor97:
+  type: article
+  title: Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer
+  author: Shor, Peter W.
+  date: 1997
+  parent:
+    type: periodical
+    title: SIAM Journal on Computing
+    volume: 26
+    issue: 5
+FIPS203:
+  type: report
+  title: "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard"
+  author: National Institute of Standards and Technology
+  date: 2024-08
+  serial-number:
+    doi: 10.6028/NIST.FIPS.203
+FIPS204:
+  type: report
+  title: "FIPS 204: Module-Lattice-Based Digital Signature Standard"
+  author: National Institute of Standards and Technology
+  date: 2024-08
+  serial-number:
+    doi: 10.6028/NIST.FIPS.204
+NISTIR8547:
+  type: report
+  title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards"
+  author: ["Moody, Dustin", "Perlner, Ray", "Regenscheid, Andrew", "Robinson, Angela", "Cooper, David"]
+  organization: National Institute of Standards and Technology
+  date: 2026-10
+  serial-number:
+    doi: 10.6028/NIST.IR.8547
+PQXDH:
+  type: web
+  title: The PQXDH Key Agreement Protocol (revisão 3)
+  author: ["Kret, Ehren", "Schmidt, Rolfe"]
+  organization: Signal
+  date: 2024
+  url: https://signal.org/docs/specifications/pqxdh/
+SPQR:
+  type: web
+  title: Signal Protocol and Post-Quantum Ratchets
+  author: ["Connell, Graeme", "Schmidt, Rolfe"]
+  organization: Signal Blog
+  date: 2025-10-02
+  url: https://signal.org/blog/spqr/
+Auerbach25:
+  type: article
+  title: "Migrating Protocols to the Post-Quantum Setting: The Case of Signal's Double Ratchet"
+  author: ["Auerbach, Benedikt", "Dodis, Yevgeniy", "Jost, Daniel", "Katsumata, Shuichi", "Prest, Thomas", "Schmidt, Rolfe"]
+  date: 2025
+  url: https://cs.nyu.edu/~dodis/ps/migrating.pdf
+Gidney25:
+  type: article
+  title: How to factor 2048 bit RSA integers with less than a million noisy qubits
+  author: Gidney, Craig
+  date: 2025
+  serial-number:
+    arxiv: "2505.15917"
+  url: https://arxiv.org/abs/2505.15917
+PQ3:
+  type: web
+  title: "iMessage with PQ3: The new state of the art in quantum-secure messaging at scale"
+  author: Apple Security Engineering and Architecture
+  date: 2024-02
+  url: https://security.apple.com/blog/imessage-pq3/
+SimpleX24:
+  type: web
+  title: "SimpleX Chat v5.6 (beta): adding quantum resistance to Signal double ratchet algorithm"
+  author: SimpleX Chat
+  date: 2024-03-14
+  url: https://github.com/simplex-chat/simplex-chat/blob/stable/blog/20240314-simplex-chat-v5-6-quantum-resistance-signal-double-ratchet-algorithm.md
+Threema26:
+  type: web
+  title: "Threema and IBM Research: Collaboration for a Quantum-Secure Future"
+  author: Threema
+  date: 2026-02
+  url: https://threema.com/en/blog/quantum-secure-future
+libcrux:
+  type: repository
+  title: "libcrux: the formally verified crypto library"
+  author: Cryspen
+  url: https://github.com/cryspen/libcrux
+AppleQS:
+  type: web
+  title: Quantum-secure cryptography in Apple operating systems
+  author: Apple
+  organization: Apple Platform Security
+  url: https://support.apple.com/guide/security/secc7c82e533/web
+DoubleRatchet:
+  type: web
+  title: The Double Ratchet Algorithm (revisão 4)
+  author: ["Perrin, Trevor", "Marlinspike, Moxie", "Schmidt, Rolfe"]
+  organization: Signal
+  date: 2025-11
+  url: https://signal.org/docs/specifications/doubleratchet/
+ODS:
+  type: web
+  title: "Objetivos de Desenvolvimento Sustentável: Agenda 2030"
+  author: Nações Unidas
+  url: https://sdgs.un.org/goals
+DEISI26:
+  type: web
+  title: Regulamento de Trabalho Final de Curso 2026/27
+  author: DEISI
+  date: 2026
+  url: https://ulht-deisi-tfc-26-27.gitbook.io/ulht-deisi-tfc-regulation
+KyberSlash:
+  type: article
+  title: "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations"
+  author: ["Bernstein, Daniel J.", "Bhargavan, Karthikeyan", "Bhasin, Shivam", "Chattopadhyay, Anupam", "Chia, Tee Kiah", "Kannwischer, Matthias J.", "Kiefer, Franziskus", "Paiva, Thales B.", "Ravi, Prasanna", "Tamvada, Goutam"]
+  date: 2025
+  parent:
+    type: periodical
+    title: IACR Transactions on Cryptographic Hardware and Embedded Systems
+    volume: 2025
+    issue: 2
+  page-range: 209-234
+  serial-number:
+    doi: 10.46586/tches.v2025.i2.209-234
+AdamsBridge26:
+  type: article
+  title: "Adams Bridge is Falling Down: A New Chosen Ciphertext Side-Channel Attack on the PQC Accelerator"
+  author: ["Wang, Ruize", "Aikata", "Horváth, Péter"]
+  date: 2026
+  serial-number:
+    eprint: 2026/3027
+  url: https://eprint.iacr.org/2026/3027
+MLDSAFusion26:
+  type: article
+  title: "When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation"
+  author: ["Zhao, Yuhan", "He, Dalin", "Cheng, Wei", "Liu, Yuejun", "Ming, Jingdian", "Zhou, Yongbin"]
+  date: 2026
+  note: ACM CCS 2026
+  url: https://eprint.iacr.org/2026/1904
+HQC25:
+  type: web
+  title: NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption
+  author: National Institute of Standards and Technology
+  date: 2025-03-11
+  url: https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption

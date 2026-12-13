@@ -1,0 +1,36 @@
+digraph ER { rankdir=LR; nodesep=0.5; ranksep=0.9; node [shape=plaintext, fontname="Helvetica", fontsize=9]; edge [fontname="Helvetica", fontsize=8, arrowhead=crow, arrowtail=tee, dir=both];
+identidade [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dddddd" colspan="2"><b>identidade_local</b></td></tr>
+<tr><td align="left">PK id</td><td align="left">INTEGER</td></tr><tr><td align="left">pseudonimo</td><td align="left">TEXT NOT NULL (3–30)</td></tr>
+<tr><td align="left">ed25519_pub</td><td align="left">BLOB(32) NOT NULL</td></tr><tr><td align="left">ed25519_priv_cif</td><td align="left">BLOB NOT NULL</td></tr>
+<tr><td align="left">mldsa_pub</td><td align="left">BLOB(1952) NOT NULL</td></tr><tr><td align="left">mldsa_priv_cif</td><td align="left">BLOB NOT NULL</td></tr>
+<tr><td align="left">criada_em</td><td align="left">INTEGER NOT NULL</td></tr></table>>];
+prechave [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dddddd" colspan="2"><b>pre_chave</b></td></tr>
+<tr><td align="left">PK id</td><td align="left">INTEGER</td></tr><tr><td align="left">FK identidade_id</td><td align="left">INTEGER NOT NULL</td></tr>
+<tr><td align="left">tipo</td><td align="left">TEXT CHECK (unica | ultimo_recurso)</td></tr>
+<tr><td align="left">x25519_pub</td><td align="left">BLOB(32) NOT NULL</td></tr><tr><td align="left">x25519_priv_cif</td><td align="left">BLOB NOT NULL</td></tr>
+<tr><td align="left">mlkem_pub</td><td align="left">BLOB(1184) NOT NULL</td></tr><tr><td align="left">mlkem_priv_cif</td><td align="left">BLOB NOT NULL</td></tr>
+<tr><td align="left">assin_ed25519</td><td align="left">BLOB(64) NOT NULL</td></tr><tr><td align="left">assin_mldsa</td><td align="left">BLOB(3309) NOT NULL</td></tr>
+<tr><td align="left">usada</td><td align="left">BOOLEAN DEFAULT 0</td></tr><tr><td align="left">criada_em</td><td align="left">INTEGER NOT NULL</td></tr></table>>];
+contacto [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dddddd" colspan="2"><b>contacto</b></td></tr>
+<tr><td align="left">PK id</td><td align="left">INTEGER</td></tr><tr><td align="left">pseudonimo</td><td align="left">TEXT NOT NULL</td></tr>
+<tr><td align="left">ed25519_pub</td><td align="left">BLOB(32) UNIQUE NOT NULL</td></tr><tr><td align="left">mldsa_pub</td><td align="left">BLOB(1952)</td></tr>
+<tr><td align="left">h_mldsa</td><td align="left">BLOB(32) NOT NULL</td></tr><tr><td align="left">h_mlkem</td><td align="left">BLOB(32) NOT NULL</td></tr>
+<tr><td align="left">estado</td><td align="left">TEXT CHECK (nao_verificado | verificado | bloqueado)</td></tr>
+<tr><td align="left">adicionado_em</td><td align="left">INTEGER NOT NULL</td></tr></table>>];
+sessao [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dddddd" colspan="2"><b>sessao</b></td></tr>
+<tr><td align="left">PK id</td><td align="left">INTEGER</td></tr><tr><td align="left">FK contacto_id</td><td align="left">INTEGER UNIQUE NOT NULL</td></tr>
+<tr><td align="left">chave_raiz_cif</td><td align="left">BLOB NOT NULL</td></tr><tr><td align="left">cadeia_envio_cif</td><td align="left">BLOB</td></tr>
+<tr><td align="left">cadeia_rececao_cif</td><td align="left">BLOB</td></tr><tr><td align="left">n_envio</td><td align="left">INTEGER ≥ 0</td></tr>
+<tr><td align="left">n_rececao</td><td align="left">INTEGER ≥ 0</td></tr><tr><td align="left">contador_pq</td><td align="left">INTEGER ≥ 0</td></tr>
+<tr><td align="left">cadencia_n</td><td align="left">INTEGER ≥ 1</td></tr><tr><td align="left">criada_em</td><td align="left">INTEGER NOT NULL</td></tr></table>>];
+saltada [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dddddd" colspan="2"><b>chave_saltada</b></td></tr>
+<tr><td align="left">PK id</td><td align="left">INTEGER</td></tr><tr><td align="left">FK sessao_id</td><td align="left">INTEGER NOT NULL</td></tr>
+<tr><td align="left">ratchet_pub</td><td align="left">BLOB(32) NOT NULL</td></tr><tr><td align="left">n_mensagem</td><td align="left">INTEGER NOT NULL</td></tr>
+<tr><td align="left">chave_cif</td><td align="left">BLOB NOT NULL</td></tr><tr><td align="left" colspan="2">UNIQUE (sessao_id, ratchet_pub, n_mensagem)</td></tr></table>>];
+mensagem [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3"><tr><td bgcolor="#dddddd" colspan="2"><b>mensagem</b></td></tr>
+<tr><td align="left">PK id</td><td align="left">INTEGER</td></tr><tr><td align="left">FK contacto_id</td><td align="left">INTEGER NOT NULL</td></tr>
+<tr><td align="left">direcao</td><td align="left">TEXT CHECK (enviada | recebida)</td></tr><tr><td align="left">texto_cif</td><td align="left">BLOB NOT NULL</td></tr>
+<tr><td align="left">estado</td><td align="left">TEXT CHECK (pendente | enviada | recebida)</td></tr>
+<tr><td align="left">criada_em</td><td align="left">INTEGER NOT NULL</td></tr></table>>];
+identidade -> prechave [label="1 : N"]; contacto -> sessao [label="1 : 0..1", arrowhead=teeodot]; sessao -> saltada [label="1 : N (≤ 1000)"]; contacto -> mensagem [label="1 : N"];
+}
